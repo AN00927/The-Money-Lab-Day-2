@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Money Lab: Smart Spending & Saving</title>
+    <style>
+        :root {
+            --primary: #27ae60;
+            --secondary: #2ecc71;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --highlight: #f1c40f;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .download-btn:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .callout {
+            background-color: rgba(231, 126, 34, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .callout h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .formula {
+            background-color: rgba(39, 174, 96, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            font-family: monospace;
+            border: 1px solid var(--success);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #eafaf1;
+        }
+        
+        .case-study {
+            background-color: rgba(46, 204, 113, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px dashed var(--secondary);
+        }
+        
+        .case-study h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scenario {
+            background-color: rgba(241, 196, 15, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid var(--highlight);
+        }
+        
+        .scenario h4 {
+            color: var(--highlight);
+            margin-bottom: 15px;
+        }
+        
+        .quick-check {
+            background-color: rgba(155, 89, 182, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .quick-check h4 {
+            color: #9b59b6;
+            margin-bottom: 15px;
+        }
+        
+        .real-world {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .real-world h4 {
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .flow-step {
+            width: 80%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .flow-step:after {
+            content: "↓";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .flow-step:last-child:after {
+            display: none;
+        }
+        
+        .goal-garden {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .garden-plot {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .garden-plot:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--secondary);
+        }
+        
+        .garden-plot h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 5px solid var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            .goal-garden {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">$</div>
+                <div>
+                    <h1>The Money Lab</h1>
+                    <p class="subtitle">Financial Literacy Course - Section 2: Smart Spending & Saving</p>
+                </div>
+            </div>
+            <a href="#" class="download-btn">Download Full Educational Packet (PDF)</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>2.1 Budgeting Fundamentals</h2>
+            
+            <h3>The 50/30/20 Rule Explained</h3>
+            
+            <div class="highlight">
+                <p><strong>50% Needs:</strong> Essential expenses required for survival and basic functioning</p>
+                <p><strong>30% Wants:</strong> Non-essential items that enhance quality of life</p>
+                <p><strong>20% Savings:</strong> Money set aside for future goals and emergencies</p>
+            </div>
+            
+            <div class="real-world">
+                <h4>Teen Budget Example ($400/month from part-time job)</h4>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Percentage</th>
+                        <th>Amount</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td>Needs</td>
+                        <td>50%</td>
+                        <td>$200</td>
+                        <td>School supplies, basic clothing, lunch money, bus pass</td>
+                    </tr>
+                    <tr>
+                        <td>Wants</td>
+                        <td>30%</td>
+                        <td>$120</td>
+                        <td>Video games, movie tickets, eating out, new sneakers</td>
+                    </tr>
+                    <tr>
+                        <td>Savings</td>
+                        <td>20%</td>
+                        <td>$80</td>
+                        <td>College fund, car savings, emergency fund, investments</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="case-study">
+                <h4>Damien's Budget Disaster - Full Case Study</h4>
+                
+                <p><strong>Background:</strong> Damien (18) earns $1,200/month from his retail job but struggles with money management.</p>
+                
+                <p><strong>Monthly Expenses:</strong></p>
+                <ul>
+                    <li>Rent: $500 (shares apartment)</li>
+                    <li>Food: $400 ($300 DoorDash + $100 groceries)</li>
+                    <li>Subscriptions: $85 (Netflix, Spotify, Xbox Live, Gym)</li>
+                    <li>Credit Card Payments: $150 (minimum on $5,000 debt)</li>
+                    <li>Entertainment: $300 (concerts, games, clothes)</li>
+                    <li>Car Payment: $200</li>
+                    <li>Gas/Insurance: $150</li>
+                </ul>
+                
+                <p><strong>The Crisis:</strong></p>
+                <ul>
+                    <li>Bank account overdrawn by $200</li>
+                    <li>$1,200 car repair needed immediately</li>
+                    <li>Friends planning $600 weekend trip he can't afford</li>
+                    <li>Credit card declined at grocery store</li>
+                </ul>
+                
+                <p><strong>Recovery Plan:</strong></p>
+                <ol>
+                    <li>Immediate actions: Cancel unused subscriptions ($35 savings)</li>
+                    <li>Food budget: Reduce DoorDash to 1x/week ($160 → $40)</li>
+                    <li>Entertainment: Cut by 50% ($300 → $150)</li>
+                    <li>Debt strategy: Pay $300/month toward credit card debt</li>
+                    <li>Emergency fund: Start with $50/month</li>
+                    <li>Car repair: Use credit card with 0% intro APR</li>
+                </ol>
+                
+                <p><strong>New Budget ($1,200 income):</strong></p>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Change</th>
+                    </tr>
+                    <tr>
+                        <td>Needs (Rent, Groceries, Car)</td>
+                        <td>$850</td>
+                        <td>+$0</td>
+                    </tr>
+                    <tr>
+                        <td>Wants (Entertainment, Eating Out)</td>
+                        <td>$190</td>
+                        <td>-$110</td>
+                    </tr>
+                    <tr>
+                        <td>Debt Payments</td>
+                        <td>$300</td>
+                        <td>+$150</td>
+                    </tr>
+                    <tr>
+                        <td>Savings/Emergency</td>
+                        <td>$50</td>
+                        <td>+$50</td>
+                    </tr>
+                    <tr>
+                        <td>Subscriptions</td>
+                        <td>$50</td>
+                        <td>-$35</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2.2 Needs vs. Wants</h2>
+            
+            <h3>Maslow's Hierarchy of Needs</h3>
+            
+            <div class="real-world">
+                <table>
+                    <tr>
+                        <th>Level</th>
+                        <th>Description</th>
+                        <th>Teen Examples</th>
+                    </tr>
+                    <tr>
+                        <td>Physiological</td>
+                        <td>Basic survival needs</td>
+                        <td>Food, water, shelter, clothing</td>
+                    </tr>
+                    <tr>
+                        <td>Safety</td>
+                        <td>Security and stability</td>
+                        <td>Safe home, health insurance, emergency fund</td>
+                    </tr>
+                    <tr>
+                        <td>Love/Belonging</td>
+                        <td>Relationships and connections</td>
+                        <td>Family time, friendships, team activities</td>
+                    </tr>
+                    <tr>
+                        <td>Esteem</td>
+                        <td>Recognition and respect</td>
+                        <td>Academic achievements, sports awards, skills mastery</td>
+                    </tr>
+                    <tr>
+                        <td>Self-Actualization</td>
+                        <td>Reaching full potential</td>
+                        <td>Creative projects, personal goals, self-improvement</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="flowchart">
+                <div class="flow-step">
+                    <h4>Is it essential for survival?</h4>
+                    <p>Food, water, shelter, basic clothing, healthcare</p>
+                </div>
+                <div class="flow-step">
+                    <h4>Is it required for my safety/security?</h4>
+                    <p>Insurance, savings, reliable transportation to work/school</p>
+                </div>
+                <div class="flow-step">
+                    <h4>Is it necessary for my development?</h4>
+                    <p>Education, skill-building resources, basic technology for school</p>
+                </div>
+                <div class="flow-step">
+                    <h4>Does it significantly impact my well-being?</h4>
+                    <p>Mental health resources, essential social connections</p>
+                </div>
+                <div class="flow-step">
+                    <h4>If NO to all → It's a WANT</h4>
+                    <p>Evaluate based on budget and priorities</p>
+                </div>
+            </div>
+            
+            <h3>Gray Area Examples</h3>
+            
+            <div class="callout">
+                <h4>10 Challenging Need/Want Distinctions</h4>
+                <ol>
+                    <li><strong>Smartphone:</strong> Need for communication/safety, but premium model is want</li>
+                    <li><strong>Car:</strong> Need for transportation, but luxury model is want</li>
+                    <li><strong>Internet:</strong> Need for school/work, but highest speed package is want</li>
+                    <li><strong>Shoes:</strong> Need for protection, but designer brands are want</li>
+                    <li><strong>School Supplies:</strong> Need for education, but premium brands are want</li>
+                    <li><strong>Haircuts:</strong> Need for hygiene, but expensive salon is want</li>
+                    <li><strong>Food:</strong> Need for survival, but eating out is want</li>
+                    <li><strong>Furniture:</strong> Need for basic living, but designer pieces are want</li>
+                    <li><strong>Exercise:</strong> Need for health, but gym membership with pool/sauna is want</li>
+                    <li><strong>Social Activities:</strong> Need for connection, but expensive events are want</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2.3 Saving Methods & Strategies</h2>
+            
+            <h3>Saving Options Comparison</h3>
+            
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>How It Works</th>
+                    <th>Pros</th>
+                    <th>Cons</th>
+                </tr>
+                <tr>
+                    <td>Piggy Bank</td>
+                    <td>Physical cash storage at home</td>
+                    <td>Simple start, no fees</td>
+                    <td>No interest, theft risk</td>
+                </tr>
+                <tr>
+                    <td>Savings Account</td>
+                    <td>Bank account earning interest</td>
+                    <td>FDIC insured, earns interest</td>
+                    <td>Low interest rates, withdrawal limits</td>
+                </tr>
+                <tr>
+                    <td>Teen Apps (Greenlight)</td>
+                    <td>Parent-managed debit card with savings features</td>
+                    <td>Teaches digital money management</td>
+                    <td>Monthly fees ($5-10)</td>
+                </tr>
+                <tr>
+                    <td>Envelope System</td>
+                    <td>Cash divided into categories</td>
+                    <td>Visual control, spending discipline</td>
+                    <td>Inconvenient, no interest</td>
+                </tr>
+                <tr>
+                    <td>CDs (Certificates of Deposit)</td>
+                    <td>Lock money for fixed term at higher interest</td>
+                    <td>Higher yields, low risk</td>
+                    <td>Early withdrawal penalties</td>
+                </tr>
+            </table>
+            
+            <h3>Compound Interest in Action</h3>
+            
+            <div class="formula">
+                A = P(1 + r/n)<sup>nt</sup>
+                <p>A = Final Amount | P = Principal | r = Annual Interest Rate | n = Compounds/Year | t = Years</p>
+            </div>
+            
+            <div class="scenario">
+                <h4>Monthly Investment Growth ($100/month at 5% interest)</h4>
+                <table>
+                    <tr>
+                        <th>Year</th>
+                        <th>Total Deposited</th>
+                        <th>Interest Earned</th>
+                        <th>Total Value</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>$1,200</td>
+                        <td>$32.50</td>
+                        <td>$1,232.50</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>$6,000</td>
+                        <td>$1,700.64</td>
+                        <td>$7,700.64</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>$12,000</td>
+                        <td>$7,527.15</td>
+                        <td>$19,527.15</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>$18,000</td>
+                        <td>$17,658.87</td>
+                        <td>$35,658.87</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>$24,000</td>
+                        <td>$34,252.28</td>
+                        <td>$58,252.28</td>
+                    </tr>
+                </table>
+                <p><strong>Key Insight:</strong> After 20 years, interest exceeds deposits by $10,252!</p>
+            </div>
+            
+            <h3>Automated Savings Strategies</h3>
+            
+            <div class="callout">
+                <h4>Set It and Forget It</h4>
+                <ul>
+                    <li><strong>Direct Deposit Split:</strong> Have your employer send 20% directly to savings</li>
+                    <li><strong>Round-Up Apps:</strong> Acorns or Chime round up purchases to nearest dollar</li>
+                    <li><strong>Scheduled Transfers:</strong> Automatic $50 transfer every payday</li>
+                    <li><strong>Save Windfalls:</strong> Automatically save 50% of gifts/bonuses</li>
+                    <li><strong>Challenge Yourself:</strong> 52-week challenge ($1 week 1, $2 week 2...)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2.4 Banking Fundamentals</h2>
+            
+            <h3>How Banks Work</h3>
+            
+            <div class="real-world">
+                <h4>The Banking Business Model</h4>
+                <ol>
+                    <li>Take deposits at 0.01-0.50% interest</li>
+                    <li>Lend money at 4-25% interest</li>
+                    <li>Profit from the difference</li>
+                    <li>Invest in safe assets (government bonds)</li>
+                </ol>
+            </div>
+            
+            <h3>Account Types Comparison</h3>
+            
+            <table>
+                <tr>
+                    <th>Account Type</th>
+                    <th>Interest</th>
+                    <th>Access</th>
+                    <th>Best For</th>
+                    <th>FDIC Insured</th>
+                </tr>
+                <tr>
+                    <td>Checking</td>
+                    <td>None/Low</td>
+                    <td>Unlimited</td>
+                    <td>Daily spending</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Savings</td>
+                    <td>0.5-4%</td>
+                    <td>6 withdrawals/month</td>
+                    <td>Emergency fund</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Money Market</td>
+                    <td>1-4%</td>
+                    <td>Limited checks</td>
+                    <td>Short-term goals</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>CDs</td>
+                    <td>2-5%</td>
+                    <td>Fixed term</td>
+                    <td>Known future expenses</td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+            
+            <h3>FDIC Insurance Explained</h3>
+            
+            <div class="highlight">
+                <p>The Federal Deposit Insurance Corporation (FDIC) protects your money if a bank fails:</p>
+                <ul>
+                    <li>Covers up to $250,000 per depositor, per bank</li>
+                    <li>Protects checking, savings, CDs, money market accounts</li>
+                    <li>Does NOT cover stocks, bonds, mutual funds, or crypto</li>
+                    <li>Automatic coverage - no application needed</li>
+                </ul>
+                <p><strong>Example:</strong> If you have $200,000 in savings and $50,000 in CDs at one bank, all $250,000 is protected.</p>
+            </div>
+            
+            <h3>Choosing Your First Bank</h3>
+            
+            <div class="callout">
+                <h4>Teen Banking Checklist</h4>
+                <ol>
+                    <li>Look for no monthly fees or easy fee waivers</li>
+                    <li>Compare interest rates - online banks often pay more</li>
+                    <li>Check for teen accounts (ages 13-17) with parental co-signing</li>
+                    <li>Evaluate mobile app features and usability</li>
+                    <li>Consider ATM access and fee reimbursement</li>
+                    <li>Look for educational resources and tools</li>
+                </ol>
+                <p><strong>Top Teen Banks:</strong> Capital One MONEY, Chase High School Checking, Alliant Credit Union, Ally Bank</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2.5 Taxes for Teens</h2>
+            
+            <h3>Understanding Your Paycheck</h3>
+            
+            <div class="scenario">
+                <h4>Sample Paycheck: $12/hour × 20 hours = $240 Gross</h4>
+                <table>
+                    <tr>
+                        <th>Deduction</th>
+                        <th>Amount</th>
+                        <th>What It's For</th>
+                    </tr>
+                    <tr>
+                        <td>Federal Income Tax</td>
+                        <td>$15.60</td>
+                        <td>National programs</td>
+                    </tr>
+                    <tr>
+                        <td>Social Security</td>
+                        <td>$14.88</td>
+                        <td>Retirement benefits</td>
+                    </tr>
+                    <tr>
+                        <td>Medicare</td>
+                        <td>$3.48</td>
+                        <td>Healthcare for seniors</td>
+                    </tr>
+                    <tr>
+                        <td>State Tax</td>
+                        <td>$7.20</td>
+                        <td>State programs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Net Pay</strong></td>
+                        <td><strong>$198.84</strong></td>
+                        <td>Take-home amount</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h3>Do Teens Need to File Taxes?</h3>
+            
+            <div class="highlight">
+                <p>You MUST file a tax return if:</p>
+                <ul>
+                    <li>Unearned income > $1,250 (2024)</li>
+                    <li>Earned income > $13,850 (2024)</li>
+                    <li>Self-employment income > $400</li>
+                    <li>You owe special taxes (like IRA penalties)</li>
+                </ul>
+                <p><strong>Example:</strong> Maya (16) earned $8,000 from babysitting and $200 in savings interest. She must file because self-employment income > $400.</p>
+            </div>
+            
+            <h3>Tax Forms Explained</h3>
+            
+            <div class="callout">
+                <h4>Common Tax Documents</h4>
+                <ul>
+                    <li><strong>W-2:</strong> From employer - shows annual wages and taxes withheld</li>
+                    <li><strong>1099-INT:</strong> From banks - shows interest earned over $10</li>
+                    <li><strong>1099-NEC:</strong> For freelance/contract work over $600</li>
+                    <li><strong>W-4:</strong> You complete for employer to set tax withholding</li>
+                </ul>
+            </div>
+            
+            <h3>Filing Your First Tax Return</h3>
+            
+            <div class="real-world">
+                <h4>Step-by-Step Guide</h4>
+                <ol>
+                    <li>Gather documents (W-2s, 1099s, receipts)</li>
+                    <li>Choose filing method: Free File if income < $79,000</li>
+                    <li>Use tax software: TurboTax, H&R Block, TaxAct</li>
+                    <li>Determine filing status (usually dependent)</li>
+                    <li>Claim standard deduction ($13,850 in 2024)</li>
+                    <li>Submit by April 15 (or October 15 with extension)</li>
+                    <li>Receive refund via direct deposit in 1-3 weeks</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2.6 Goal Setting Framework</h2>
+            
+            <h3>SMART Financial Goals</h3>
+            
+            <div class="callout">
+                <h4>SMART Criteria</h4>
+                <ul>
+                    <li><strong>Specific:</strong> "Save for car" → "Save $3,000 for 2015 Honda Civic"</li>
+                    <li><strong>Measurable:</strong> Track progress with numbers</li>
+                    <li><strong>Achievable:</strong> Realistic based on income</li>
+                    <li><strong>Relevant:</strong> Aligns with your priorities</li>
+                    <li><strong>Time-bound:</strong> Set clear deadlines</li>
+                </ul>
+            </div>
+            
+            <h3>Goal Timeframes and Examples</h3>
+            
+            <div class="goal-garden">
+                <div class="garden-plot">
+                    <h4>Short-Term Goals (1-6 months)</h4>
+                    <ul>
+                        <li>Save $300 for PS5</li>
+                        <li>Build $500 emergency fund</li>
+                        <li>Pay off $200 credit card</li>
+                    </ul>
+                    <p><strong>Strategy:</strong> Save $25/week from part-time job</p>
+                </div>
+                <div class="garden-plot">
+                    <h4>Medium-Term Goals (6 months-3 years)</h4>
+                    <ul>
+                        <li>Save $2,000 for used car</li>
+                        <li>Build $1,000 travel fund</li>
+                        <li>Save $1,500 for laptop</li>
+                    </ul>
+                    <p><strong>Strategy:</strong> Save $150/month + summer job</p>
+                </div>
+                <div class="garden-plot">
+                    <h4>Long-Term Goals (3+ years)</h4>
+                    <ul>
+                        <li>Save $15,000 for college</li>
+                        <li>Start retirement fund</li>
+                        <li>Save $5,000 for study abroad</li>
+                    </ul>
+                    <p><strong>Strategy:</strong> Compound growth investments</p>
+                </div>
+            </div>
+            
+            <h3>Goal Garden Concept</h3>
+            
+            <div class="highlight">
+                <p><strong>Key Principles:</strong></p>
+                <ul>
+                    <li><strong>Resources are Limited:</strong> Like water in a garden, your money needs allocation</li>
+                    <li><strong>Weeds (Unexpected Expenses):</strong> Car repairs, medical bills, phone replacement</li>
+                    <li><strong>Pruning:</strong> Sometimes you need to cut back one goal to help another thrive</li>
+                    <li><strong>Seasons:</strong> Goals have natural cycles - some grow faster at certain times</li>
+                    <li><strong>Diversity:</strong> Balance different types of goals (emergency, fun, future)</li>
+                </ul>
+            </div>
+            
+            <div class="scenario">
+                <h4>College Savings Plan Example</h4>
+                <p><strong>Goal:</strong> Save $15,000 for college by graduation (4 years)</p>
+                <p><strong>Strategy:</strong></p>
+                <ul>
+                    <li>Open 529 College Savings Plan</li>
+                    <li>Contribute $200/month from part-time job</li>
+                    <li>Add 50% of birthday/holiday money</li>
+                    <li>Summer job: $1,500/year</li>
+                </ul>
+                <p><strong>Projection:</strong> With 6% average return</p>
+                <table>
+                    <tr>
+                        <th>Year</th>
+                        <th>Contributions</th>
+                        <th>Growth</th>
+                        <th>Total</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>$3,900</td>
+                        <td>$234</td>
+                        <td>$4,134</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>$3,900</td>
+                        <td>$482</td>
+                        <td>$8,516</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>$3,900</td>
+                        <td>$745</td>
+                        <td>$13,161</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>$3,900</td>
+                        <td>$1,024</td>
+                        <td>$18,085</td>
+                    </tr>
+                </table>
+                <p><strong>Result:</strong> Exceeds goal by $3,085!</p>
+            </div>
+            
+            <div class="quick-check">
+                <h4>📝 Quick Check: Smart Spending & Saving</h4>
+                <ol>
+                    <li>What percentage should go to needs in the 50/30/20 rule?</li>
+                    <li>Name 3 features to look for in a teen bank account.</li>
+                    <li>How much interest would $1,000 earn in 2 years at 3%?</li>
+                    <li>What does the "A" in SMART goals stand for?</li>
+                </ol>
+                <p><strong>Answers:</strong> 1) 50%, 2) No fees, mobile app, parental controls, 3) $60.90, 4) Achievable</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>The Money Lab - Financial Literacy Course</p>
+            <p>Created by Arav Mehta & Ahaan Nigam | © 2024 All Rights Reserved</p>
+            <p>Next Section: Understanding Markets & The Economy | Investing Basics</p>
+        </div>
+    </footer>
+</body>
+</html>
